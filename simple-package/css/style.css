@@ -1,0 +1,163 @@
+/* Congratulations Modal Overlay */
+.congrats-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 100%;
+	display: none;
+	justify-content: center;
+	align-items: center;
+	z-index: 1000;
+	padding: 0.5rem;
+	box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+	.congrats-overlay {
+		padding: 1rem;
+	}
+}
+
+@media (min-width: 768px) {
+	.congrats-overlay {
+		padding: 1.5rem;
+	}
+}
+
+@media (min-width: 1024px) {
+	.congrats-overlay {
+		padding: 2rem;
+	}
+}
+
+.congrats-overlay.show {
+	display: flex;
+	flex-direction: column;
+}
+
+.congrats-dialog {
+	animation: slideUp 0.3s ease-out;
+	z-index: 10;
+	max-height: 90vh;
+	max-height: 90dvh; /* Use dynamic viewport height for better mobile support */
+	overflow-y: auto;
+	margin: auto;
+	/* Ensure the dialog is centered both horizontally and vertically */
+	position: relative;
+	box-sizing: border-box;
+}
+
+/* Smooth scrollbar for dialog content */
+.congrats-dialog::-webkit-scrollbar {
+	width: 8px;
+}
+
+.congrats-dialog::-webkit-scrollbar-track {
+	background: #f1f1f1;
+	border-radius: 4px;
+}
+
+.congrats-dialog::-webkit-scrollbar-thumb {
+	background: #888;
+	border-radius: 4px;
+}
+
+.congrats-dialog::-webkit-scrollbar-thumb:hover {
+	background: #555;
+}
+
+/* Prevent body scroll when modal is open */
+body.modal-open {
+	overflow: hidden;
+	/* Prevent iOS Safari from bouncing */
+	position: fixed;
+	width: 100%;
+	left: 0;
+	right: 0;
+}
+
+/* Additional mobile fixes */
+@media (max-width: 639px) {
+	.congrats-overlay {
+		/* Ensure proper centering on mobile */
+		display: none;
+	}
+
+	.congrats-overlay.show {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	.congrats-dialog {
+		/* Ensure dialog doesn't exceed viewport on small screens */
+		max-width: calc(100vw - 1rem);
+		margin: auto;
+	}
+}
+
+/* Ensure backdrop and confetti don't interfere with centering */
+.congrats-overlay > .absolute {
+	pointer-events: none;
+}
+
+.congrats-overlay > .absolute.bg-black {
+	pointer-events: auto; /* But allow backdrop clicks to close */
+}
+
+/* Confetti Animation */
+.confetti {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	background-color: #f0f;
+	animation: confetti-fall linear forwards;
+	opacity: 0;
+}
+
+@keyframes confetti-fall {
+	0% {
+		transform: translateY(-100vh) rotate(0deg);
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(100vh) rotate(720deg);
+		opacity: 0;
+	}
+}
+
+@keyframes slideUp {
+	from {
+		transform: translateY(50px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+/* Modal transition */
+.modal-enter-active,
+.modal-leave-active {
+	transition: opacity 0.3s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+	opacity: 0;
+}
+
+/* Remove default body styles that might conflict with Tailwind */
+body {
+	margin: 0;
+	padding: 0;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+		'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+		sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
